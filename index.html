@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>praise-board</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4CAF50">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>praise-board</h1>
+    <form id="message-form" aria-label="メッセージ投稿フォーム">
+      <input type="text" id="nickname" placeholder="ニックネーム (省略可)" aria-label="ニックネーム" />
+      <textarea id="message" placeholder="メッセージを入力" required aria-label="メッセージ内容"></textarea>
+      <button type="submit">投稿</button>
+    </form>
+    <button id="donation-button">Support via Ko-fi</button>
+    <div id="filter" aria-label="メッセージフィルター">
+      <button onclick="filterMessages('all')" aria-label="すべてのメッセージを表示">すべて</button>
+      <button onclick="filterMessages('today')" aria-label="今日のメッセージを表示">今日</button>
+      <button onclick="filterMessages('week')" aria-label="今週のメッセージを表示">週間</button>
+    </div>
+    <div id="messages" role="log" aria-label="メッセージ一覧" aria-live="polite"></div>
+  </div>
+  <script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js').then(registration => {
+          console.log('ServiceWorker registration successful with scope: ', registration.scope);
+        }).catch(error => {
+          console.log('ServiceWorker registration failed: ', error);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
